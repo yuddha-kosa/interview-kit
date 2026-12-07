@@ -5,7 +5,7 @@ class Graph:
     def add_node(self, node):
         self.adj[node] = []
 
-    
+    # {'A': ['B', 'C'], 'B': ['A'], 'C': ['A']} 
     def add_edge(self, node1, node2):
         if node1 in self.adj:
             self.adj[node1].append(node2)
@@ -27,7 +27,7 @@ class GraphDDW:
     def add_node(self, node):
         self.adj[node] = {}
 
-    
+    # {'A': {'B': 3, 'C': 4}, 'B': {'A':3}, 'C': {'A': 4}}  
     def add_edge(self, node1_from, node2_to, weight):
         if node1_from in self.adj:
             val_dict = self.adj[node1_from]
