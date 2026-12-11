@@ -192,3 +192,10 @@ For repair, distinguish a missed heartbeat from a confirmed device fault. Check 
 - **Measure each stage.** Track acceptance-to-reservation, capacity wait, reservation-to-ready, age of pending jobs, transaction retries, failed boots, and repair duration. Test a 1,000-request burst against one busy fabric, Redis loss after acceptance, worker death mid-boot, and a regional takeover with delayed old commands.
 
 **Interview walkthrough:** Follow one 64-GPU request from acceptance to eight reserved servers. Then explain what happens if the worker dies after six hosts boot. Those examples cover ownership, scheduling, physical provisioning and recovery in one story.
+
+| Table | Proposed states | What drives the transition? |
+|---|---|---|
+| `server_inventory.allocation_state` | `available → reserved → provisioning → ready → draining → available` | A reservation claims the server. The provisioner starts configuration. A current-assignment report confirms local readiness. Release starts draining. Successful cleanup clears ownership. |
+| `server_inventory.health` | `unknown`, `healthy`, `suspect`, `unhealthy` | Hardware and heartbeat observations. A missed heartbeat makes a server suspect. A confirmed fault makes it unhealthy. A server is eligible for a new assignment only when it is available **and** healthy. |
+| `gpu_allocations.state` | `pending → provisioning → ready`; `ready → degraded → ready`; `pending/provisioning/ready/degraded/failed → releasing → released` | The allocation represents what the tenant has. A confirmed fault can degrade a running allocation. An unrecoverable initial setup can move it to `failed`. Release stays `releasing` until cleanup is accounted for. |
+| `jobs.state` | `init → processing → waiting_for_datacenter → succeeded`; also `waiting_for_gpu`, `failed`, `cancelled` | A worker claims `init`. If capacity is insufficient, it moves the job to `waiting_for_gpu`; a capacity notification makes it eligible again. After durable handoff it waits for the datacenter. The reconciler records the final outcome. |
