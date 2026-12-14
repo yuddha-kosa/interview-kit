@@ -372,3 +372,7 @@ Engineers worked with you on the ZEDEDA migration and on RapidAI distributed tra
 ### Final rehearsal
 
 Rehearse one specific coaching interaction and its outcome, one decision a peer persuaded you to change, and one concrete thing you delivered after the Xtension decision. For every story, distinguish your actions from the team’s and use numbers you can explain.
+
+I joined RapidAI to help build its edge-cloud platform from the ground up. I got to see that work through several stages: building the first version, onboarding hospitals, and scaling it in production. One thing I’m particularly proud of is that model teams can now release a new model without waiting for a platform upgrade. We also used the same platform to build Navigator Pro.
+
+For my next role, I want to go deeper into cloud infrastructure. Across RapidAI and ZEDEDA, the work I’ve enjoyed most has been orchestration, reliability, and managing distributed systems. That’s what draws me to Lambda’s GPU control-plane team. It builds on experience I already have and gives me a new challenge in managing GPU infrastructure at scale.
